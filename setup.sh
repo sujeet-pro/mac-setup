@@ -7,9 +7,11 @@
 #   2. Homebrew (/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)")
 #
 # Usage:
-#   ./setup.sh                    # Full setup (Brewfile, Junie CLI, dotfiles, mise, macOS defaults)
+#   ./setup.sh                    # Full setup (Brewfile, Junie CLI, Claude Code, dotfiles, mise, macOS defaults, agents-devkit, repos)
 #   ./setup.sh --link             # Symlink dotfiles into $HOME only
 #   ./setup.sh --macos-defaults   # Apply macOS system defaults only
+#   ./setup.sh --agents           # Install agents-devkit (needs GitHub SSH key)
+#   ./setup.sh --repos            # Clone repos from repos.txt (needs GitHub SSH key)
 #   ./setup.sh --validate         # Run system validation checks
 #   ./setup.sh --dump             # Dump installed brew packages to Brewfile.local
 #   ./setup.sh --no-brew          # Skip Homebrew bundle installation
@@ -34,6 +36,14 @@ while [[ $# -gt 0 ]]; do
             MODE="macos-defaults"
             shift
             ;;
+        --agents|agents)
+            MODE="agents"
+            shift
+            ;;
+        --repos|repos)
+            MODE="repos"
+            shift
+            ;;
         --validate|--doctor|validate|doctor)
             MODE="validate"
             shift
@@ -51,7 +61,7 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         -h|--help)
-            echo "Usage: ./setup.sh [--link] [--macos-defaults] [--validate] [--dump] [--no-brew] [--dry-run]"
+            echo "Usage: ./setup.sh [--link] [--macos-defaults] [--agents] [--repos] [--validate] [--dump] [--no-brew] [--dry-run]"
             exit 0
             ;;
         *)
@@ -75,6 +85,18 @@ fi
 # Mode: Validate only
 if [[ "$MODE" == "validate" ]]; then
     bash "$SCRIPT_DIR/scripts/validate.sh"
+    exit 0
+fi
+
+# Mode: agents-devkit only
+if [[ "$MODE" == "agents" ]]; then
+    bash "$SCRIPT_DIR/scripts/helpers/setup-agents-devkit.sh" $DRY_ARG
+    exit 0
+fi
+
+# Mode: clone repos only
+if [[ "$MODE" == "repos" ]]; then
+    bash "$SCRIPT_DIR/scripts/helpers/clone-repos.sh" $DRY_ARG
     exit 0
 fi
 
@@ -138,7 +160,7 @@ if [[ "$NO_BREW" = false ]]; then
             if [[ "$DRY_RUN" = true ]]; then
                 echo "  [Dry-Run] brew bundle --file='$file'"
             else
-                brew bundle --file="$file" || true
+                brew bundle --file="$file" || echo "  ⚠ brew bundle reported failures for $file (review output above)" >&2
             fi
         fi
     }
@@ -161,6 +183,17 @@ elif [[ "$DRY_RUN" = true ]]; then
     echo "  [Dry-Run] curl -fsSL https://junie.jetbrains.com/install.sh | bash"
 else
     curl -fsSL https://junie.jetbrains.com/install.sh | bash
+fi
+
+# 2b. Install Claude Code (official native installer)
+echo ""
+echo "2b. Installing Claude Code..."
+if command -v claude &>/dev/null || [[ -x "$HOME/.local/bin/claude" ]]; then
+    echo "  ✓ Claude Code already installed"
+elif [[ "$DRY_RUN" = true ]]; then
+    echo "  [Dry-Run] curl -fsSL https://claude.ai/install.sh | bash"
+else
+    curl -fsSL https://claude.ai/install.sh | bash
 fi
 
 # 3. Link Dotfiles & Configurations
@@ -191,10 +224,19 @@ echo ""
 echo "6. Applying macOS System Defaults..."
 bash "$SCRIPT_DIR/scripts/helpers/macos-defaults.sh" $DRY_ARG
 
+# 7. agents-devkit + workspace repos (skipped until GitHub SSH works)
+echo ""
+echo "7. Installing agents-devkit..."
+bash "$SCRIPT_DIR/scripts/helpers/setup-agents-devkit.sh" $DRY_ARG
+echo ""
+echo "8. Cloning workspace repos..."
+bash "$SCRIPT_DIR/scripts/helpers/clone-repos.sh" $DRY_ARG
+
 echo ""
 echo "=============================================="
 echo " Setup Complete!"
 echo " Next steps:"
 echo "   1. Restart terminal or run: source ~/.zshrc"
-echo "   2. Follow MANUAL-SETUP.md for NordVPN, Warp, JetBrains Toolbox & macOS system commands"
+echo "   2. Follow MANUAL-SETUP.md for NordVPN, Warp, JetBrains Toolbox & macOS system commands
+   3. If agents-devkit/repos were skipped: set up GitHub SSH, then ./setup.sh --agents && ./setup.sh --repos"
 echo "=============================================="

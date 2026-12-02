@@ -8,7 +8,8 @@ This guide covers everything you do **manually** before formatting your Mac and 
 4. **Always-on system-level VPN** (**NordVPN** + **NordPass**)
 5. **Warp**, **JetBrains Toolbox**, **Junie CLI**, **Zed**, and **Docker Desktop**
 6. **Git**, **fresh GitHub SSH key**, and private `~/.zshenv`
-7. Productivity utilities (**Rectangle**, **Maccy**, **Logi Options+**)
+7. Productivity utilities (**Rectangle**, **Maccy**)
+8. **Wacom Tablet** driver (installed outside the Brewfile)
 
 ---
 
@@ -52,10 +53,9 @@ Run these commands once on a fresh Mac to configure system identity, security, a
 
 ### Set Mac Name & Hostname
 ```sh
-sudo scutil --set ComputerName "Sujeet's MacBook"
-sudo scutil --set LocalHostName "Sujeets-MacBook"
-sudo scutil --set HostName "Sujeets-MacBook"
-sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server NetBIOSName -string "Sujeets-MacBook"
+sudo scutil --set ComputerName "Sujeet’s MacBook Pro"
+sudo scutil --set LocalHostName "Sujeets-MacBook-Pro"
+sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server NetBIOSName -string "Sujeets-MacBook-Pro"
 dscacheutil -flushcache
 ```
 
@@ -188,7 +188,7 @@ gh auth login
 
 Upload the new SSH key to GitHub and verify the connection:
 ```sh
-gh ssh-key add ~/.ssh/id_ed25519.pub --title "Sujeet's MacBook" && ssh -T git@github.com
+gh ssh-key add ~/.ssh/id_ed25519.pub --title "Sujeet’s MacBook Pro" && ssh -T git@github.com
 ```
 Then open **GitHub → Settings → SSH and GPG keys** and delete the old key from before the format.
 
@@ -204,4 +204,9 @@ zed ~/.zshenv
 
 - **Rectangle**: Open and grant Accessibility permission for window snapping shortcuts.
 - **Maccy**: Open, enable **Launch at login**, and grant Accessibility permission for clipboard history.
-- **Logi Options+**: Open, sign in to restore Logitech mouse/keyboard profiles, and grant Input Monitoring / Accessibility permissions.
+
+---
+
+## 8. Wacom Tablet Driver (Not in Brewfile)
+
+Installed manually from the vendor; no custom settings were found on the previous Mac. Full audit, verify commands and reinstall steps (readable by Claude/Junie) are in **[WACOM-SETUP.md](./WACOM-SETUP.md)**.

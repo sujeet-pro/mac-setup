@@ -67,6 +67,8 @@ check_cmd difft false
 check_cmd aws false
 check_cmd atuin false
 check_cmd junie false
+check_cmd claude false
+check_cmd ffmpeg false
 check_cmd zed false
 check_cmd docker false
 
@@ -81,6 +83,27 @@ check_symlink "${HOME}/.config/mise/config.toml" "~/.config/mise/config.toml"
 check_symlink "${HOME}/.config/zed/settings.json" "~/.config/zed/settings.json"
 check_symlink "${HOME}/.config/zsh/zshenv.zsh" "~/.config/zsh/zshenv.zsh"
 check_symlink "${HOME}/.config/zsh/aliases.zsh" "~/.config/zsh/aliases.zsh"
+
+echo ""
+echo "2b. Checking agents-devkit & workspace repos..."
+if [[ -d "${HOME}/workspace/agents-devkit/.git" ]]; then
+    echo "  ✓ agents-devkit cloned"
+    check_symlink "${HOME}/.agents/skills/review" "~/.agents/skills/review"
+    check_symlink "${HOME}/.warp/rules.md" "~/.warp/rules.md"
+else
+    echo "  ⚠ agents-devkit not cloned (run ./setup.sh --agents)"
+    warnings=$((warnings + 1))
+fi
+while read -r repo; do
+    [[ -z "$repo" || "$repo" == \#* ]] && continue
+    name="$(basename "$repo" .git)"
+    if [[ -d "${HOME}/workspace/$name/.git" ]]; then
+        echo "  ✓ $name cloned"
+    else
+        echo "  ⚠ $name not cloned (run ./setup.sh --repos)"
+        warnings=$((warnings + 1))
+    fi
+done < "$REPO_ROOT/repos.txt"
 
 echo ""
 echo "3. Checking ~/.zshenv & Local Git Identity..."

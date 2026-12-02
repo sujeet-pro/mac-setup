@@ -42,6 +42,9 @@ brew "shellcheck"
 brew "tree"
 brew "yq"
 
+# Media
+brew "ffmpeg"
+
 # Runtime & Version Management
 brew "mise"
 
@@ -50,6 +53,9 @@ cask "warp"
 
 # Editors & IDEs
 cask "jetbrains-toolbox"
+cask "intellij-idea"
+cask "webstorm"
+cask "datagrip"
 cask "zed"
 
 # Containers
@@ -67,7 +73,6 @@ cask "google-chrome"
 cask "obsidian"
 cask "rectangle"
 cask "maccy"
-cask "logi-options+"
 
 # Typography (Icon-heavy JetBrains Mono Nerd Font)
 cask "font-jetbrains-mono-nerd-font"

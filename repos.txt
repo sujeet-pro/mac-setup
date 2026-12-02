@@ -1,0 +1,3 @@
+# Repos cloned into ~/workspace by ./setup.sh (SSH URLs only)
+git@github.com:sujeet-pro/notes.git
+git@github.com:sujeet-pro/sujeet.pro.git
