@@ -19,10 +19,9 @@ xcode-select --install
 
 ### 3. Configure Mac Name, Firewall & Touch ID for `sudo`
 ```sh
-sudo scutil --set ComputerName "Sujeet's MacBook"
-sudo scutil --set LocalHostName "Sujeets-MacBook"
-sudo scutil --set HostName "Sujeets-MacBook"
-sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server NetBIOSName -string "Sujeets-MacBook"
+sudo scutil --set ComputerName "Sujeet’s MacBook Pro"
+sudo scutil --set LocalHostName "Sujeets-MacBook-Pro"
+sudo defaults write /Library/Preferences/SystemConfiguration/com.apple.smb.server NetBIOSName -string "Sujeets-MacBook-Pro"
 dscacheutil -flushcache
 sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setglobalstate on
 sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on
@@ -30,7 +29,7 @@ sed 's/^#auth/auth/' /etc/pam.d/sudo_local.template | sudo tee /etc/pam.d/sudo_l
 ```
 
 ### 4. Clone & Run Automated Setup
-Installs `Brewfile` apps & CLI tools, **Junie CLI**, symlinks dotfiles, installs `mise` runtimes, and applies macOS defaults:
+Installs `Brewfile` apps & CLI tools, **Junie CLI**, **Claude Code**, symlinks dotfiles, installs `mise` runtimes, applies macOS defaults, and (once GitHub SSH works) installs **agents-devkit** and clones the repos in `repos.txt`:
 ```sh
 mkdir -p ~/workspace && git clone https://github.com/sujeet-pro/mac-setup.git ~/workspace/mac-setup && cd ~/workspace/mac-setup && ./setup.sh
 ```
@@ -62,7 +61,7 @@ gh auth login
 
 Upload the new SSH key & verify connection (then delete the old key in **GitHub → Settings → SSH and GPG keys**):
 ```sh
-gh ssh-key add ~/.ssh/id_ed25519.pub --title "Sujeet's MacBook" && ssh -T git@github.com
+gh ssh-key add ~/.ssh/id_ed25519.pub --title "Sujeet’s MacBook Pro" && ssh -T git@github.com
 ```
 
 ### 8. Authenticate Junie CLI & Add Private Tokens
@@ -82,13 +81,13 @@ Open **[MANUAL-SETUP.md](./MANUAL-SETUP.md)** for exact click-by-click settings:
 - **Warp**: Font → `JetBrainsMono Nerd Font`, Prompt → **Honor user's custom prompt (PS1)**
 - **JetBrains Toolbox**: Sign in, install IDEs, enable **Generate shell scripts** (`~/.local/bin`)
 - **Docker Desktop**: Accept license, set CPU/RAM + VirtioFS
-- **Rectangle / Maccy / Logi Options+**: Grant Accessibility / Input Monitoring permissions
+- **Rectangle / Maccy**: Grant Accessibility / Input Monitoring permissions
 
 ---
 
 ## Highlights
 
-- **Single `Brewfile`**: Minimal set of CLI tools, **Warp**, **JetBrains Toolbox**, **Zed**, **Docker Desktop**, **NordVPN + NordPass**, **Brave & Chrome**, **Rectangle/Maccy/Logi Options+**, and **JetBrainsMono Nerd Font**.
+- **Single `Brewfile`**: Minimal set of CLI tools, **Warp**, **JetBrains Toolbox + IntelliJ IDEA/WebStorm/DataGrip**, **Zed**, **Docker Desktop**, **NordVPN + NordPass**, **Brave & Chrome**, **Rectangle/Maccy**, and **JetBrainsMono Nerd Font**.
 - **Junie CLI**: Installed automatically by `./setup.sh`.
 - **Terminal-Agnostic CLI**: Modular Zsh (`zshenv.zsh`, `aliases.zsh`, `functions/`), **Starship**, `eza`, `bat`, `fzf`, `fd`, `ripgrep`, `zoxide`, `atuin`, `lazygit`, `git-delta`, and `mise` — works identically in Warp, JetBrains integrated terminal, and macOS Terminal.
 - **Safe Dotfile Symlinking**: Mirrors `home/` directly into `$HOME` with timestamped backups of any existing non-symlink files.
@@ -118,6 +117,7 @@ mac-setup/
 ├── Brewfile.local               # Optional machine-local overrides (gitignored)
 ├── MANUAL-SETUP.md              # Prerequisites, macOS system commands, VPN & app config guide
 ├── setup.sh                     # Main setup orchestrator
+├── repos.txt                    # SSH URLs cloned into ~/workspace
 ├── bootstrap-remote.sh          # One-liner remote bootstrap helper
 ├── home/                        # Dotfiles mirrored to $HOME via symlinks
 │   ├── .config/
@@ -138,6 +138,8 @@ mac-setup/
 └── scripts/
     ├── helpers/
     │   ├── link-dotfiles.sh     # Non-destructive dotfile symlinker
+    │   ├── setup-agents-devkit.sh # Clone + install agents-devkit (SSH)
+    │   ├── clone-repos.sh       # Clone repos.txt entries
     │   ├── setup-zshenv.sh      # Safe ~/.zshenv loader configurator
     │   └── macos-defaults.sh    # macOS sensible defaults
     └── validate.sh              # System diagnostic & validator
