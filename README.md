@@ -81,6 +81,7 @@ Open **[MANUAL-SETUP.md](./MANUAL-SETUP.md)** for exact click-by-click settings:
 - **Warp**: Font → `JetBrainsMono Nerd Font`, Prompt → **Honor user's custom prompt (PS1)**
 - **JetBrains Toolbox**: Sign in, install IDEs, enable **Generate shell scripts** (`~/.local/bin`)
 - **Docker Desktop**: Accept license, set CPU/RAM + VirtioFS
+- **Wacom Tablet** (optional, not in Brewfile): see [WACOM-SETUP.md](./WACOM-SETUP.md)
 - **Rectangle / Maccy**: Grant Accessibility / Input Monitoring permissions
 
 ---

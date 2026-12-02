@@ -9,6 +9,7 @@ This guide covers everything you do **manually** before formatting your Mac and 
 5. **Warp**, **JetBrains Toolbox**, **Junie CLI**, **Zed**, and **Docker Desktop**
 6. **Git**, **fresh GitHub SSH key**, and private `~/.zshenv`
 7. Productivity utilities (**Rectangle**, **Maccy**)
+8. **Wacom Tablet** driver (installed outside the Brewfile)
 
 ---
 
@@ -203,3 +204,9 @@ zed ~/.zshenv
 
 - **Rectangle**: Open and grant Accessibility permission for window snapping shortcuts.
 - **Maccy**: Open, enable **Launch at login**, and grant Accessibility permission for clipboard history.
+
+---
+
+## 8. Wacom Tablet Driver (Not in Brewfile)
+
+Installed manually from the vendor; no custom settings were found on the previous Mac. Full audit, verify commands and reinstall steps (readable by Claude/Junie) are in **[WACOM-SETUP.md](./WACOM-SETUP.md)**.

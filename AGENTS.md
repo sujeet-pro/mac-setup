@@ -19,6 +19,8 @@ Personal home macOS development environment setup and dotfile management toolkit
 - **Manual Setup (`MANUAL-SETUP.md`)**:
   - Documents manual prerequisites (Xcode CLT, Homebrew), macOS system commands (Mac hostname, Firewall, Touch ID for `sudo`), always-on NordVPN + NordPass setup, and app configurations.
 
+- **Wacom (`WACOM-SETUP.md`)**: Agent-executable notes for the manually installed Wacom driver (verify commands, reinstall, manual steps). Not in the `Brewfile`.
+
 ## Common Commands
 
 ```sh
